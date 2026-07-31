@@ -22,17 +22,14 @@ CANONICAL_REGISTRY_DNS:='ghcr.io'
 
 
 
-######
-### Environment
-######
 @default:
     just --list
 
-@build:
-    docker buildx build \
-    --cache-to type=inline \
-    --cache-from type=registry,ref={{CANONICAL_REGISTRY_DNS}}/{{ORGANIZATION}}/{{ASSET_CODE}}/{{NAME}}:latest \
-    --load -t {{LOCAL_IMAGE_NAME}} .
+######
+### Environment
+######
+@init:
+    :
 
 @run +COMMAND: build
     #!/usr/bin/env bash
@@ -45,14 +42,26 @@ CANONICAL_REGISTRY_DNS:='ghcr.io'
 ######
 ### LintCycle
 ######
-@verify: lint test
-
 @lint:
     hadolint Dockerfile
+
+@typecheck:
+    :
 
 @test: build
     echo "Customize with your own testing commands!"
 
+@format:
+    :
+
+@stats:
+    :
+
+@verify: lint test
+
+######
+### Virt
+######
 @virt +COMMAND:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -69,8 +78,14 @@ CANONICAL_REGISTRY_DNS:='ghcr.io'
     docker run "${docker_args[@]}" {{DEV_IMAGE}} just {{COMMAND}}
 
 ######
-### CICD
+### Development Cycle
 ######
+@build:
+    docker buildx build \
+    --cache-to type=inline \
+    --cache-from type=registry,ref={{CANONICAL_REGISTRY_DNS}}/{{ORGANIZATION}}/{{ASSET_CODE}}/{{NAME}}:latest \
+    --load -t {{LOCAL_IMAGE_NAME}} .
+
 @cicd-pr: verify
     echo "PR is successful!"
 
