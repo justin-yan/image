@@ -24,4 +24,5 @@ RUN uv python install "${BASE_PYTHON}"
 RUN uv tool install just-bin==1.43.0 && \
     uv tool install hadolint-bin==2.14.0 && \
     uv tool install scc-bin==3.5.0 && \
-    uv tool install gh-bin==2.81.0
+    uv tool install gh-bin==2.81.0 && \
+    uv tool install pipenv==2025.0.4
