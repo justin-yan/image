@@ -1,12 +1,12 @@
 {
   "template": "git@github.com:justin-yan/templates-cruft",
-  "commit": "434e1c98d2af582aefde60729a5e237f54a137dd",
+  "commit": "82dc84877ca99717d1f9f5019ee03af276cc1ea3",
   "checkout": null,
   "context": {
     "cookiecutter": {
       "image_name": "base",
       "_template": "git@github.com:justin-yan/templates-cruft",
-      "_commit": "434e1c98d2af582aefde60729a5e237f54a137dd"
+      "_commit": "82dc84877ca99717d1f9f5019ee03af276cc1ea3"
     }
   },
   "directory": "image-public/docker-standard"
